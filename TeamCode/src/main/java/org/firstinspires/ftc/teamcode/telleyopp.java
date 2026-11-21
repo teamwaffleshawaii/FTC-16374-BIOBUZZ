@@ -125,6 +125,9 @@ public class telleyopp extends LinearOpMode {
 
             intake.intakeMotor.setPower(0);
         }
+        else if (gamepad2.left_bumper){
+            intake.intakeMotor.setPower(-1);
+        }
         else {
             intake.intakeMotor.setPower(0.7);
         }
@@ -148,14 +151,15 @@ public class telleyopp extends LinearOpMode {
   }
     public void Shooter() {
         if (gamepad2.dpad_up) {
-            shooter.shooterMotor.setVelocity(1200);
+            shooter.shooterMotor.setVelocity(1350);
+
+        } else if (gamepad2.dpad_down) {
+            shooter.shooterMotor.setVelocity(0);
+
 
         }
-        else if (gamepad2.dpad_down) {
-          shooter.shooterMotor.setVelocity(0);
 
-
-        }
+    }
      ;
 
         // Example: Core Hex or REV Motor with a known ticks-per-revolution value (e.g., 28 ticks/rev on motor shaft)
@@ -180,7 +184,7 @@ public class telleyopp extends LinearOpMode {
       lastPosition = currentPosition;
       lastTime = currentTime;*/
 
-    }
+
 
     public void resetAngle(){
         if(gamepad1.left_bumper){

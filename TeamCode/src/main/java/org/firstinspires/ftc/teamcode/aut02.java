@@ -17,7 +17,7 @@ public class aut02 extends LinearOpMode {
             runtime.reset(); while (opModeIsActive() && !isStopRequested()) {
 
                 }
-                if (runtime.seconds()>16&&runtime.seconds()<16.2){
+                if (runtime.seconds()>1&&runtime.seconds()<1.2){
                     actuator.leftBack.setPower(1);
                     actuator.leftFront.setPower(1);
                     actuator.rightFront.setPower(1);

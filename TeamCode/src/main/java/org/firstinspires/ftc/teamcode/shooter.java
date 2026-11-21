@@ -26,10 +26,10 @@ public class shooter {
         // our DC motor
         public DcMotorEx shooterMotor;
 
-        public static final double NEW_P = 25;
+        public static final double NEW_P = 34;
         public static final double NEW_I = 0;
         public static final double NEW_D = 0;
-        public static final double NEW_F = 10;
+        public static final double NEW_F = 11.2;
 
 
         // These values are for illustration only; they must be set

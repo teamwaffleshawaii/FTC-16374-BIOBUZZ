@@ -8,6 +8,7 @@ public class aut01 extends LinearOpMode {
     Actuators actuator = new Actuators();
     private final shooter shooter =new shooter();
     intake intake = new intake();
+    transfer transfer = new transfer();
 
     @Override
     public void runOpMode() {
@@ -17,16 +18,18 @@ public class aut01 extends LinearOpMode {
 
         if (opModeIsActive() && !isStopRequested()) {
             runtime.reset(); while (opModeIsActive() && !isStopRequested()) {
-                if (runtime.seconds() > 0 && runtime.seconds() < 15) {
-       shooter.shooterMotor.setVelocity(1300);
+                if (runtime.seconds() > 0 && runtime.seconds() < 10) {
+       shooter.shooterMotor.setVelocity(1350);
                 } else {
                  shooter.shooterMotor.setVelocity(0);
                 }
-                if (runtime.seconds() > 4 && runtime.seconds() < 15) {
+                if (runtime.seconds() > 4 && runtime.seconds() < 10) {
                     intake.intakeMotor.setPower(0.7);
+                    transfer.transferMotor.setPower(1);
                 }
             else {
                     intake.intakeMotor.setPower(0);
+                   transfer.transferMotor.setPower(0);
 
                 }
                 if (runtime.seconds()>16&&runtime.seconds()<16.2){
