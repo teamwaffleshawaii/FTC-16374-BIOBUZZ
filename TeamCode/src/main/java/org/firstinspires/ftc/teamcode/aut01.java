@@ -13,6 +13,9 @@ public class aut01 extends LinearOpMode {
     @Override
     public void runOpMode() {
         actuator.init(hardwareMap);
+        intake.init(hardwareMap);
+        transfer.init(hardwareMap);
+        shooter.init(hardwareMap);
         waitForStart();
         ElapsedTime runtime = new ElapsedTime();
 
@@ -24,7 +27,7 @@ public class aut01 extends LinearOpMode {
                  shooter.shooterMotor.setVelocity(0);
                 }
                 if (runtime.seconds() > 4 && runtime.seconds() < 10) {
-                    intake.intakeMotor.setPower(0.7);
+                    intake.intakeMotor.setPower(1);
                     transfer.transferMotor.setPower(1);
                 }
             else {

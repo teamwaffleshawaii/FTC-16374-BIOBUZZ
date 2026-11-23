@@ -134,19 +134,24 @@ public class telleyopp extends LinearOpMode {
 
     }
 
-  public void transfer(){
+  public void transfer() {
 
-        if(gamepad2.a){
-         transfer.transferMotor.setPower(1);
+      if (gamepad2.a) {
+          transfer.transferMotor.setPower(1);
 
 
-        }
-        else if (gamepad2.b){
-        transfer.transferMotor.setPower(0);
+      } else if (gamepad2.b) {
+          transfer.transferMotor.setPower(0);
 
-        }
+      } else if (gamepad2.x) {
+      transfer.transferMotor.setPower(-0.7);
+  }
+      else if (gamepad2.right_bumper) {
+          transfer.transferMotor.setPower(-1);
+      }
         else {
-         transfer.transferMotor.setPower(-0.6);
+          transfer.transferMotor.setPower(0);
+
         }
   }
     public void Shooter() {
