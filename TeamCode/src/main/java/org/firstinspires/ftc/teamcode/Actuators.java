@@ -4,11 +4,12 @@
 
 package org.firstinspires.ftc.teamcode;
 
-//import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 //import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -21,6 +22,7 @@ public class Actuators {
     public DcMotor leftBack;
     public DcMotor rightBack;
 
+
    // public DcMotor intakeMotor;
 
   //  public DcMotor   transferMotor;
@@ -28,7 +30,8 @@ public class Actuators {
    // public DcMotorEx shooterMotor;
 
     // TODO: If using servos or continuous servos, add them here (up to 12)
-    //public Servo servoRegular;
+    public Servo servoRegular;
+    public Servo servoRegular1;
    // public CRServo servoContinuous;
 
     public void init(HardwareMap hwMap) {
@@ -61,7 +64,8 @@ public class Actuators {
     //   transferMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
         //TODO: Put servo hardware here, don't forget to rename deviceNames to match yours
-      //  servoRegular = hwMap.get(Servo.class, "servoRegular");
+        servoRegular = hwMap.get(Servo.class, "servoRegular");
+        servoRegular1 = hwMap.get(Servo.class, "servoRegular1");
        // servoContinuous = hwMap.get(CRServo.class, "servoContinuous");
         //TODO: If need to change servo direction
        // servoRegular.setDirection(Servo.Direction.FORWARD); //or REVERSE

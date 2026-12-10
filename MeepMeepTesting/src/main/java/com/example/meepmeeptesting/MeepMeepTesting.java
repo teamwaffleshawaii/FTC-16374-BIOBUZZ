@@ -1,4 +1,5 @@
 package com.example.meepmeeptesting;
+import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.noahbres.meepmeep.MeepMeep;
@@ -17,17 +18,35 @@ public class MeepMeepTesting {
                 // Set bot constraints: maxVel, maxAccel, maxAngVel, maxAngAccel, track width
                 .setConstraints(50, 50, Math.toRadians(180), Math.toRadians(180), 14.5)
                 .build();
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(70, 5, Math.toRadians(180)))
-                // Run your test paths here
-                //...
-                //Examples below
-                //.strafeTo(new Vector2d(59.9, -11.5))
-                //.strafeToLinearHeading(new Vector2d(0,0), Math.toRadians(0))
-                //.splineTo(new Vector2d(0, 0), Math.toRadians(0))
-                //.splineToConstantHeading(new Vector2d(0,0), Math.toRadians(0))
-                //.splineToLinearHeading(new Pose2d(0,0, Math.toRadians(0)), Math.toRadians(0))
-                //.waitSeconds(0.5)
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-63, 14, Math.toRadians(0)))
+
+
+                .strafeToLinearHeading(new Vector2d(-43,13.27), Math.toRadians(0))
+                .strafeToLinearHeading(new Vector2d(-43,89), Math.toRadians(180))
+                . strafeToLinearHeading(new Vector2d(-60,89), Math.toRadians(180))
+              //  .splineToConstantHeading(new Vector2d(-40, 50), Math.toRadians(0))
+               // .splineToConstantHeading(new Vector2d(-63, 13.27), Math.toRadians(0))
+                        .splineToLinearHeading(new Pose2d(38, 56 ,Math.toRadians(0)),Math.toRadians(6))
+
+
+
                 .build());
+                //.strafeToLinearHeading(new Vector2d(-43,13.27), Math.toRadians(0))
+             //   .strafeToLinearHeading(new Vector2d(-43,89), Math.toRadians(180))
+      //  .splineToConstantHeading(new Vector2d(40, 10), 0)
+              //  .splineToConstantHeading(new Vector2d(63, 13), 0)
+             //   .build());
+
+                //.strafeToLinearHeading(new Vector2d(-43,13.27), Math.toRadians(0))
+
+
+
+          //     .strafeToLinearHeading(new Vector2d(-43,89), Math.toRadians(180))
+
+
+
+             //   . strafeToLinearHeading(new Vector2d(-60,89), Math.toRadians(180))
+           //     .build());
 
 
         Image fieldImage;

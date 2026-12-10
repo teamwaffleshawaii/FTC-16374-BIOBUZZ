@@ -20,6 +20,8 @@ public class telleyopp extends LinearOpMode {
 
     double reset_angle = 0;
     Actuators actuator = new Actuators();
+
+
     Sensors sensor = new Sensors();
     intake intake = new intake();
     transfer transfer = new transfer();
@@ -48,6 +50,8 @@ public class telleyopp extends LinearOpMode {
                 intake();
                 Shooter();
                 transfer();
+                bloker();
+                bloker1();
 
                 telemetry.addData("velocity", shooter.shooterMotor.getVelocity());
                 telemetry.update();
@@ -120,19 +124,48 @@ public class telleyopp extends LinearOpMode {
         } else if (gamepad2.a) {
             intake.intakeMotor.setPower(1);
 
-        }
-        else if(gamepad2.b){
+        } else if (gamepad2.b) {
 
             intake.intakeMotor.setPower(0);
-        }
-        else if (gamepad2.left_bumper){
+        } else if (gamepad2.left_bumper) {
             intake.intakeMotor.setPower(-1);
-        }
-        else {
+        } else {
             intake.intakeMotor.setPower(0.7);
         }
 
     }
+
+public void bloker(){
+    if (gamepad1.b) {
+
+        actuator.servoRegular.setPosition(0.9);
+
+
+
+
+    } else if (gamepad1.a) {
+
+      actuator.servoRegular.setPosition(0.5);
+
+    }
+}
+
+    public void bloker1(){
+        if (gamepad1.b) {
+
+
+              actuator.servoRegular1.setPosition(0.28);
+
+
+
+        } else if (gamepad1.a) {
+
+
+              actuator.servoRegular1.setPosition(0.68);
+
+        }
+    }
+
 
   public void transfer() {
 
@@ -160,6 +193,7 @@ public class telleyopp extends LinearOpMode {
 
         } else if (gamepad2.dpad_down) {
             shooter.shooterMotor.setVelocity(0);
+
 
 
         }
