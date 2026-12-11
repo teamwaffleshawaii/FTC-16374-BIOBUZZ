@@ -13,20 +13,28 @@ import javax.imageio.ImageIO;
 
 public class MeepMeepTesting {
     public static void main(String[] args) {
-        MeepMeep meepMeep = new MeepMeep(700);
+        MeepMeep meepMeep = new MeepMeep(900);
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
                 // Set bot constraints: maxVel, maxAccel, maxAngVel, maxAngAccel, track width
-                .setConstraints(50, 50, Math.toRadians(180), Math.toRadians(180), 14.5)
+                .setConstraints(50, 50, Math.toRadians(180), Math.toRadians(180), 12.5)
                 .build();
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-63, 14, Math.toRadians(0)))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-63, 14, Math.toRadians(180)))
+               /* .splineToLinearHeading(new Pose2d(40, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+                .splineToLinearHeading(new Pose2d(69, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+*/
 
+                 .strafeToLinearHeading(new Vector2d(-43,13.27), Math.toRadians(0))
+              .strafeToLinearHeading(new Vector2d(-43,89), Math.toRadians(180))
+               . strafeToLinearHeading(new Vector2d(-60,89), Math.toRadians(180))
+          //      . strafeToLinearHeading(new Vector2d(-50,89), Math.toRadians(180))
 
-                .strafeToLinearHeading(new Vector2d(-43,13.27), Math.toRadians(0))
-                .strafeToLinearHeading(new Vector2d(-43,89), Math.toRadians(180))
-                . strafeToLinearHeading(new Vector2d(-60,89), Math.toRadians(180))
-              //  .splineToConstantHeading(new Vector2d(-40, 50), Math.toRadians(0))
-               // .splineToConstantHeading(new Vector2d(-63, 13.27), Math.toRadians(0))
-                        .splineToLinearHeading(new Pose2d(38, 56 ,Math.toRadians(0)),Math.toRadians(6))
+                //. strafeToLinearHeading(new Vector2d(-60,89), Math.toRadians(180))
+             // .splineToLinearHeading(new Pose2d(0, 50,Math.toRadians(14)), Math.toRadians(32))
+        //      .splineToConstantHeading(new Vector2d(30, 50), Math.toRadians(0))
+           //          .splineToLinearHeading(new Pose2d(45, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+             //   .splineToLinearHeading(new Pose2d(69, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+               .splineToSplineHeading(new Pose2d(20, 58 ,Math.toRadians(0)),Math.toRadians(90))
+
 
 
 

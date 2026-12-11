@@ -59,8 +59,29 @@ public class autored1 extends LinearOpMode {
                 .build();
 
         Action trajectory4 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
-                . splineTo(new Vector2d(-63,13.27), Math.toRadians(0))
+                .splineToConstantHeading(new Vector2d(30, 50), Math.toRadians(0))
                 .build();
+
+        Action trajectory5 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
+                .splineToConstantHeading(new Vector2d(30, 50), Math.toRadians(0))
+                .build();
+
+        Action trajectory6 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
+                .splineToLinearHeading(new Pose2d(45, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+                .build();
+        Action trajectory7 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
+                .splineToLinearHeading(new Pose2d(69, 11 ,Math.toRadians(-180)),Math.toRadians(180))
+                .build();
+
+        Action trajectory8 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
+                .splineToSplineHeading(new Pose2d(20, 58 ,Math.toRadians(0)),Math.toRadians(90))
+                .build();
+
+
+        Action trajectory9 = drive.actionBuilder(new Pose2d(-60, 89, Math.toRadians(180) ))
+                . splineToSplineHeading(new Pose2d(20, 38 ,Math.toRadians(90)),Math.toRadians(90))
+                .build();
+
 
         Action action1 = packet -> {
             shooter.shooterMotor.setVelocity(1350);
@@ -95,6 +116,11 @@ public class autored1 extends LinearOpMode {
             transfer.transferMotor.setPower(-0.3);
             return false;
         };
+        Action action7 = packet -> {
+            intake.intakeMotor.setPower(0);
+            transfer.transferMotor.setPower(0);
+            return false;
+        };
         //Create more trajectories as needed
 
         while (!isStarted() && !isStopRequested()) {
@@ -110,15 +136,35 @@ public class autored1 extends LinearOpMode {
         if (opModeIsActive() && !isStopRequested()) {
             //Run your trajectory here when the code starts
             Actions.runBlocking(action1);
-            sleep(5000);
+            sleep(6000);
             Actions.runBlocking(action2);
             sleep(5000);
             Actions.runBlocking(action3);
             Actions.runBlocking(new SequentialAction(trajectory1,action4));
-            Actions.runBlocking(new SequentialAction(trajectory1,trajectory2));
-            Actions.runBlocking(new SequentialAction(trajectory3));
+            Actions.runBlocking(new SequentialAction(trajectory2,action4));
+            Actions.runBlocking(new SequentialAction(trajectory3,action5));
             Actions.runBlocking(action5);
             sleep(6000);
+            Actions.runBlocking(new SequentialAction(trajectory4,action6));
+            Actions.runBlocking(new SequentialAction(trajectory5,action6));
+            Actions.runBlocking(new SequentialAction(trajectory6,action6));
+            Actions.runBlocking(new SequentialAction(trajectory7,action6));
+            Actions.runBlocking(action1);
+            sleep(6000);
+            Actions.runBlocking(action2);
+            sleep(5000);
+            Actions.runBlocking(action3);
+            Actions.runBlocking(new SequentialAction(trajectory8,action4));
+            Actions.runBlocking(new SequentialAction(trajectory9,action4));
+            Actions.runBlocking(action3);
+
+
+
+
+
+
+
+
 
             //...
             //...
